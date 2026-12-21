@@ -13,7 +13,6 @@ Built with **JavaFX** and **PostgreSQL** as a Database course project (2024/2025
 - [Database design](#database-design)
 - [Getting started](#getting-started)
 - [Future improvements](#future-improvements)
-- [Report and references](#report-and-references)
 
 ## Features
 
