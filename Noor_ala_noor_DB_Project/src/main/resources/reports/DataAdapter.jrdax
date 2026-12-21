@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jdbcDataAdapter class="net.sf.jasperreports.data.jdbc.JdbcDataAdapterImpl">
+  <name>New Data Adapter ١</name>
+  <classpath>C:\Users\dell\.m2\repository\org\postgresql\postgresql\42.5.0\postgresql-42.5.0.jar</classpath>
+  <driver>org.postgresql.Driver</driver>
+  <username>postgres</username>
+  <password>123456</password>
+  <url>jdbc:postgresql://localhost:5432/postgre</url>
+  <database></database>
+  <savePassword>true</savePassword>
+  <serverAddress></serverAddress>
+</jdbcDataAdapter>

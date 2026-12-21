@@ -1,0 +1,28 @@
+#Button {
+    -fx-background-color: #2e6043;
+    -fx-font-family: Dubai;
+    -fx-font-weight: bolder;
+    -fx-font-size: 20px;
+    -fx-text-fill: #ffffe5;
+    -fx-background-radius: 10px;
+    -fx-transition: background-color 2s ease, -fx-effect 2s ease;
+}
+
+#Button:hover {
+    -fx-background-color: #2e9963;
+    -fx-cursor:hand;
+}
+#Btn {
+    -fx-background-color: #2e9963;
+    -fx-background-radius:  30;
+}
+#Btn:hover{
+    -fx-background-color: #ffffe5;
+    -fx-cursor:hand;
+    -fx-transition: background-color 2s ease, -fx-effect 2s ease;
+}
+#textField{
+	-fx-background-color: #ffffe5;
+	-fx-background-radius : 30 ; 
+}
+ 

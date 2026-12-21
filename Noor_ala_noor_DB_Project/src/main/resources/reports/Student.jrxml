@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.3.final using JasperReports Library version 6.21.3-4a3078d20785ebe464f18037d738d12fc98c13cf  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Student" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e7eebaa4-068b-407f-bf7a-d4c2e72a1292">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
+	<style name="Title" fontName="Arial" fontSize="26" isBold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18"/>
+	<style name="Column header" forecolor="#666666" fontName="Arial" fontSize="12" isBold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT
+    users.userid AS studentid,
+    users.username,
+    users.email,
+    users.dateofbirth,
+    users.placeofresidence,
+    users.phonenumber,
+    users.registerationdate,
+    student.courseid,
+    student.regimentid
+FROM
+    users
+JOIN
+    student ON users.userid = student.studentid
+WHERE
+    users.role = 'student'
+ORDER BY
+    users.username]]>
+	</queryString>
+	<field name="studentid" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="studentid"/>
+		<property name="com.jaspersoft.studio.field.label" value="studentid"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="username" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="username"/>
+		<property name="com.jaspersoft.studio.field.label" value="username"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="dateofbirth" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="dateofbirth"/>
+		<property name="com.jaspersoft.studio.field.label" value="dateofbirth"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="placeofresidence" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="placeofresidence"/>
+		<property name="com.jaspersoft.studio.field.label" value="placeofresidence"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="phonenumber" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="phonenumber"/>
+		<property name="com.jaspersoft.studio.field.label" value="phonenumber"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="registerationdate" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="registerationdate"/>
+		<property name="com.jaspersoft.studio.field.label" value="registerationdate"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="courseid" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="courseid"/>
+		<property name="com.jaspersoft.studio.field.label" value="courseid"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="student"/>
+	</field>
+	<field name="regimentid" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="regimentid"/>
+		<property name="com.jaspersoft.studio.field.label" value="regimentid"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="student"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="70" splitType="Stretch">
+			<staticText>
+				<reportElement style="Title" x="132" y="10" width="285" height="33" uuid="3eb8e1ab-7e38-4368-89db-62b6501a8c67"/>
+				<textElement verticalAlignment="Middle">
+					<font isItalic="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[Students Informations]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="7" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band height="146" splitType="Stretch">
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="-10" y="140" width="555" height="1" uuid="f367c019-9cb7-431c-8713-5a96f9b889aa"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement style="Detail" x="120" y="1" width="100" height="15" uuid="2ff104df-4ac5-4694-b89a-eb25446a8934">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="488e2c0e-eff2-4317-a5f0-b94e60659e00"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{username}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="415" y="0" width="122" height="15" uuid="3515229e-8c63-4c8d-b632-0b68e1bc662a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="198ca393-a8a6-4a76-bfa4-90289b227192"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{dateofbirth}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="415" y="27" width="143" height="15" uuid="0a4439fd-b983-4070-95e9-7dd30ea45278">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030190e7-21bb-4fcb-b3cf-497ba44d66a2"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{registerationdate}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="120" y="80" width="100" height="15" uuid="442d4c24-afa0-41cc-93cb-d060004302b2">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="235401ca-c100-4f9c-8db9-26bb4ec13f25"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{courseid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement style="Detail" x="120" y="110" width="100" height="15" uuid="d8099c2d-53d2-427f-851b-656f1c8828b0">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="05b0e6a1-d928-44f9-a790-03aca9fd6625"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{regimentid}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="0" y="1" width="100" height="15" uuid="3ff5406f-7fcd-4df4-96bb-dbd1d6b0202b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="488e2c0e-eff2-4317-a5f0-b94e60659e00"/>
+				</reportElement>
+				<text><![CDATA[Student Name:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Detail" x="122" y="27" width="98" height="15" uuid="182363ad-2047-48ae-9668-839df961d313">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c857caaf-eb64-456b-b5d3-39abe2cade03"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{studentid}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="0" y="30" width="100" height="15" uuid="f7dbd807-2393-447a-a2b9-3b37233b3eda">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="c857caaf-eb64-456b-b5d3-39abe2cade03"/>
+				</reportElement>
+				<text><![CDATA[Student ID:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="280" y="0" width="117" height="15" uuid="d3394e30-d434-4dbc-a692-7d1407ec829a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="198ca393-a8a6-4a76-bfa4-90289b227192"/>
+				</reportElement>
+				<text><![CDATA[Date Of Birth:]]></text>
+			</staticText>
+			<line>
+				<reportElement positionType="FixRelativeToBottom" x="-3" y="140" width="555" height="1" uuid="d69c6691-e92e-45c5-bf2d-c1dc15dabb91"/>
+				<graphicElement>
+					<pen lineWidth="0.5" lineColor="#999999"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="Column header" x="0" y="110" width="100" height="15" uuid="05f0b62c-74f5-44da-94fe-d597aa1bfc35">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="05b0e6a1-d928-44f9-a790-03aca9fd6625"/>
+				</reportElement>
+				<text><![CDATA[Regiment ID:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="0" y="80" width="100" height="15" uuid="daaf724f-0179-478a-80df-1a2a1284844f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="235401ca-c100-4f9c-8db9-26bb4ec13f25"/>
+				</reportElement>
+				<text><![CDATA[Course ID:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="280" y="27" width="130" height="15" uuid="2e641366-388b-4f36-87d2-82749a0adccf">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="030190e7-21bb-4fcb-b3cf-497ba44d66a2"/>
+				</reportElement>
+				<text><![CDATA[Registration Date:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="Column header" x="0" y="56" width="100" height="15" uuid="ac330c40-0dfb-40f6-ab92-050eb859167a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bc019226-15dc-49bb-bb4c-ae0d7f3eee87"/>
+				</reportElement>
+				<text><![CDATA[Email:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Detail" x="120" y="56" width="100" height="15" uuid="4eed133f-add3-485f-8a1a-28c398fcc2b5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bc019226-15dc-49bb-bb4c-ae0d7f3eee87"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{email}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="280" y="56" width="129" height="15" uuid="6dda6a65-52be-48e9-8b38-b57e64d8d2d2">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a2ba54d8-c996-451b-b3d1-2e59afb200a9"/>
+				</reportElement>
+				<text><![CDATA[Phone Number:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Detail" x="415" y="56" width="148" height="15" uuid="1e59e360-0e05-4991-a2a8-6f7df24c8205">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a2ba54d8-c996-451b-b3d1-2e59afb200a9"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{phonenumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement style="Column header" x="280" y="80" width="123" height="15" uuid="78e1ab0e-08f1-4dc6-96c7-ac70dc64de37">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1f7a1574-5b59-459e-8637-ecf758fb0795"/>
+				</reportElement>
+				<text><![CDATA[Place Of Residence:]]></text>
+			</staticText>
+			<textField>
+				<reportElement style="Detail" x="415" y="80" width="148" height="15" uuid="18a86b4b-d059-4213-b64f-6fc498917e40">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1f7a1574-5b59-459e-8637-ecf758fb0795"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{placeofresidence}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="20" splitType="Stretch">
+			<textField>
+				<reportElement style="Column header" x="433" y="0" width="80" height="20" uuid="6f13e17d-4b46-4ede-ab63-9d2685ec9c16"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement style="Column header" x="513" y="0" width="40" height="20" uuid="6857db7e-824a-4cda-b8dc-fe5c95aca145"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="EEEEE dd MMMMM yyyy">
+				<reportElement style="Column header" x="0" y="0" width="197" height="20" uuid="ef9fc35f-c45f-4ec6-a5cc-ec2020109ea7"/>
+				<textElement>
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
